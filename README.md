@@ -1,78 +1,60 @@
-# Bài Lab Trí tuệ Nhân tạo: Robot Cứu hộ PCCC 🚒
+# 🚒 Lab AI: Robot Tìm đường trong mê cung
 
-Trong bài lab này, em thực hiện mô phỏng bài toán tìm đường cho Robot cứu hộ trong một tòa nhà bị cháy. Robot cần tìm đường từ vị trí bắt đầu (**Start - S**) đến vị trí nạn nhân (**Goal - G**) trong một mê cung có vật cản.
+## 📌 Giới thiệu
 
-Bài toán được giải bằng hai thuật toán tìm kiếm mù:
+Bài lab mô phỏng robot cứu hộ tìm đường trong tòa nhà. Nhiệm vụ là đi từ điểm bắt đầu (**S**) đến đích (**G**) trong mê cung có vật cản.
 
-- **BFS (Breadth-First Search)** – Tìm kiếm theo chiều rộng
-- **DFS (Depth-First Search)** – Tìm kiếm theo chiều sâu
+Sử dụng 2 thuật toán:
+
+- BFS (tìm kiếm theo chiều rộng)
+- DFS (tìm kiếm theo chiều sâu)
+
+---
 
 ## 🎯 Mục tiêu
 
-- Hiểu cách hoạt động của BFS và DFS
-- Cài đặt thuật toán bằng Python
-- So sánh hiệu năng của hai thuật toán
-- Quan sát sự khác nhau về số lượng node đã duyệt
-
-## 📁 Cấu trúc thư mục
-
-Searching_in_the_state_space/
-│
-├── maps/
-│ ├── maze_basic.py # Bản đồ đơn giản 5x5
-│ └── maze_hard.py # Bản đồ khó 10x10
-│
-├── src/
-│ ├── bfs_solver.py # Thuật toán BFS
-│ ├── dfs_solver.py # Thuật toán DFS
-│ ├── core_logic.py # Hàm hỗ trợ
-│ └── main.py # File chạy chương trình
-│
-└── README.md
+- Hiểu nguyên lý BFS và DFS
+- Cài đặt bằng Python
+- So sánh hiệu quả giữa hai thuật toán
 
 ---
 
-## ⚙️ Mô tả bài toán
+## 📁 Cấu trúc
 
-- Mê cung được biểu diễn bằng ma trận 2 chiều
+maps/
+├── maze_basic.py
+└── maze_hard.py
+
+src/
+├── bfs_solver.py
+├── dfs_solver.py
+├── core_logic.py
+└── main.py
+
+---
+
+## ⚙️ Mô tả
+
+- Mê cung dạng ma trận 2D
 - Ký hiệu:
-  - `S`: Điểm bắt đầu
-  - `G`: Điểm đích
-  - `0`: Đường đi
-  - `1`: Tường / vật cản
+  - `S`: bắt đầu
+  - `G`: đích
+  - `0`: đường đi
+  - `1`: vật cản
 
-Robot có thể di chuyển theo 4 hướng:
-
-- Lên
-- Xuống
-- Trái
-- Phải
+Robot di chuyển theo 4 hướng: lên, xuống, trái, phải.
 
 ---
 
-## 🚀 Cách chạy chương trình
-
-Mở terminal tại thư mục gốc và chạy:
+## 🚀 Chạy chương trình
 
 ```bash
 python -m src.main
+
+ 🔍 So sánh nhanh
+
+Tiêu chí	BFS	DFS
+Đường đi	Tối ưu	Không chắc
+Bộ nhớ	Cao	Thấp
+Cách duyệt	Theo tầng	Đi sâu
 ```
-
-## 🔍 So sánh BFS và DFS
-
-Tiêu chí BFS DFS
-Đường đi Ngắn nhất Không đảm bảo
-Bộ nhớ Tốn hơn Ít hơn
-Cách duyệt Theo lớp Theo chiều sâu
-
-## 📌 Nhận xét
-
-BFS phù hợp khi cần tìm đường đi ngắn nhất
-DFS phù hợp khi cần tiết kiệm bộ nhớ
-Thứ tự duyệt các hướng ảnh hưởng đến kết quả của DFS
-
-## Kết quả
-
-![alt text](image-2.png)
-
-![alt text](image-3.png)
